@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="SentinelForge — an open-source security operations dashboard demo.">
+  <title>SentinelForge | Security Operations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="SentinelForge home">
+        <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+        <span>sentinel<span class="brand-light">forge</span><small>OPEN SECURITY LAB</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-item active" href="#overview"><span class="nav-icon">◈</span> Overview</a>
+        <a class="nav-item" href="#events"><span class="nav-icon">⌁</span> Event stream <span class="nav-count">12</span></a>
+        <a class="nav-item" href="#assets"><span class="nav-icon">▦</span> Asset inventory</a>
+        <a class="nav-item" href="#insights"><span class="nav-icon">⌗</span> Threat insights</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="lab-card">
+          <div class="lab-orb">✳</div>
+          <strong>Learning mode</strong>
+          <p>All telemetry is simulated. No systems are scanned or contacted.</p>
+          <span class="status-line"><i></i> SANDBOX ACTIVE</span>
+        </div>
+        <a class="nav-item muted" href="https://github.com/" target="_blank" rel="noreferrer"><span class="nav-icon">↗</span> GitHub project</a>
+        <div class="profile"><div class="avatar">SF</div><div><strong>Security Analyst</strong><small>LOCAL DEMO SESSION</small></div><span class="profile-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main" id="overview">
+      <header class="topbar">
+        <div class="crumb">COMMAND CENTER <span>/</span> <b>OVERVIEW</b></div>
+        <div class="top-actions"><span class="live-pill"><i></i> DEMO FEED</span><button class="icon-btn" id="themeToggle" aria-label="Toggle theme">◐</button><div class="top-avatar">A</div></div>
+      </header>
+
+      <section class="welcome">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> SECURITY OPERATIONS / 01</div><h1>Good evening, <em>Analyst.</em></h1><p>Your environment at a glance. Stay curious. Stay defensive.</p></div>
+        <div class="date-block"><span>LOCAL SIMULATION</span><strong id="clock">--:--:--</strong><small id="dateLabel">Loading date…</small></div>
+      </section>
+
+      <section class="metrics" aria-label="Security metrics">
+        <article class="metric-card"><div class="metric-top"><span>EVENTS INGESTED</span><span class="metric-symbol cyan">⌁</span></div><strong class="metric-value" data-count="28491">0</strong><div class="metric-foot"><span class="trend up">↗ 12.8%</span><span>vs previous window</span></div><div class="sparkline spark-a"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="metric-card"><div class="metric-top"><span>OPEN INVESTIGATIONS</span><span class="metric-symbol violet">◎</span></div><strong class="metric-value" data-count="18">0</strong><div class="metric-foot"><span class="trend warn">6 need review</span><span>across all queues</span></div><div class="sparkline spark-b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="metric-card"><div class="metric-top"><span>ASSETS MONITORED</span><span class="metric-symbol green">▦</span></div><strong class="metric-value" data-count="136">0</strong><div class="metric-foot"><span class="trend up">98.5% healthy</span><span>inventory coverage</span></div><div class="sparkline spark-c"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="metric-card"><div class="metric-top"><span>MEAN TRIAGE TIME</span><span class="metric-symbol orange">◷</span></div><strong class="metric-value">4<span class="unit">m 32s</span></strong><div class="metric-foot"><span class="trend up">↘ 8.4%</span><span>faster this week</span></div><div class="sparkline spark-d"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel threat-panel" id="insights">
+          <div class="panel-head"><div><div class="eyebrow">SIGNAL ANALYSIS</div><h2>Threat activity</h2></div><div class="select-wrap"><select id="rangeSelect" aria-label="Chart time range"><option value="24">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div></div>
+          <div class="chart-legend"><span><i class="legend-cyan"></i> Observed events</span><span><i class="legend-violet"></i> Flagged signals</span></div>
+          <div class="chart-area"><div class="y-labels"><span>1.2k</span><span>900</span><span>600</span><span>300</span><span>0</span></div><div class="chart" role="img" aria-label="Illustrative line chart showing simulated observed and flagged events"><div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div><svg viewBox="0 0 700 220" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fillC" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#49d9e8" stop-opacity=".2"/><stop offset="1" stop-color="#49d9e8" stop-opacity="0"/></linearGradient></defs><path class="area" d="M0 160 L55 135 L110 145 L165 95 L220 112 L275 76 L330 104 L385 60 L440 84 L495 43 L550 66 L605 27 L660 48 L700 22 L700 220 L0 220Z"/><polyline class="line-cyan" points="0,160 55,135 110,145 165,95 220,112 275,76 330,104 385,60 440,84 495,43 550,66 605,27 660,48 700,22"/><polyline class="line-violet" points="0,192 55,183 110,190 165,166 220,178 275,150 330,173 385,143 440,160 495,128 550,145 605,111 660,128 700,100"/></svg><div class="x-labels"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span><span>20:00</span><span>NOW</span></div></div></div>
+          <div class="chart-note"><span class="pulse-dot"></span> Visualisation uses illustrative sample data, not live threat intelligence.</div>
+        </article>
+        <article class="panel severity-panel">
+          <div class="panel-head"><div><div class="eyebrow">ALERT DISTRIBUTION</div><h2>Severity breakdown</h2></div><span class="tiny-tag">24H WINDOW</span></div>
+          <div class="severity-content"><div class="donut"><div class="donut-inner"><strong>18</strong><span>TOTAL ALERTS</span></div></div><div class="severity-list"><div><i class="sev-dot critical"></i><span>Critical</span><b>02</b></div><div><i class="sev-dot high"></i><span>High</span><b>05</b></div><div><i class="sev-dot medium"></i><span>Medium</span><b>07</b></div><div><i class="sev-dot low"></i><span>Low</span><b>04</b></div></div></div>
+          <div class="severity-foot">Prioritise by impact, confidence, and asset criticality.</div>
+        </article>
+      </section>
+
+      <section class="panel events-panel" id="events">
+        <div class="panel-head events-heading"><div><div class="eyebrow">LIVE TELEMETRY / SIMULATED</div><h2>Recent security events</h2></div><div class="event-controls"><label class="search-box"><span>⌕</span><input id="eventSearch" type="search" placeholder="Search events…" aria-label="Search events"></label><select id="severityFilter" aria-label="Filter by severity"><option value="all">All severities</option><option value="Critical">Critical</option><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></div></div>
+        <div class="table-wrap"><table><thead><tr><th>EVENT</th><th>ASSET</th><th>SEVERITY</th><th>TIME</th><th>STATUS</th></tr></thead><tbody id="eventRows"></tbody></table></div>
+        <div class="table-footer"><span id="resultCount">Showing sample events</span><button class="text-button" id="resetFilters">RESET FILTERS ↺</button></div>
+      </section>
+
+      <section class="bottom-grid" id="assets">
+        <article class="panel asset-panel"><div class="panel-head"><div><div class="eyebrow">ENVIRONMENT HEALTH</div><h2>Asset posture</h2></div><span class="tiny-tag">136 ASSETS</span></div><div class="asset-row"><div class="asset-icon">▣</div><div class="asset-info"><strong>Workstations</strong><small>82 endpoints</small></div><div class="bar"><i style="width:94%"></i></div><b>94%</b></div><div class="asset-row"><div class="asset-icon">◇</div><div class="asset-info"><strong>Cloud workloads</strong><small>34 instances</small></div><div class="bar"><i style="width:88%"></i></div><b>88%</b></div><div class="asset-row"><div class="asset-icon">⌘</div><div class="asset-info"><strong>Network devices</strong><small>20 devices</small></div><div class="bar"><i style="width:100%"></i></div><b>100%</b></div></article>
+        <article class="panel insight-card"><div class="insight-icon">✳</div><div><div class="eyebrow">ANALYST NOTE / 07</div><h2>Context beats noise.</h2><p>Correlate unusual activity with asset importance and expected behaviour before escalating. A signal is a starting point—not a verdict.</p><a href="README.md">Explore the project principles ↗</a></div></article>
+      </section>
+      <footer><span>© 2026 SENTINELFORGE</span><span>BUILT FOR LEARNING · OPEN SOURCE · DEFENSIVE ONLY</span><span>v1.0.0</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
